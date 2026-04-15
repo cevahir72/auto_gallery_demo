@@ -1,36 +1,66 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Auto Gallery Demo Monorepo
 
-## Getting Started
+This repository is prepared as a scalable full-stack monorepo.
 
-First, run the development server:
+## Structure
+
+```text
+.
+|- client/   # Next.js 16, App Router, TypeScript, Tailwind CSS
+|- server/   # Express.js, Sequelize, PostgreSQL, TypeScript, ES Modules
+```
+
+## Workspace Scripts
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm run dev:client
+npm run dev:server
+npm run build
+npm run lint
+npm run migrate --workspace server
+npm run migrate:down --workspace server
+npm run seed:admin --workspace server
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Environment Files
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Client environment variables live in `client/.env.local`.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Server environment variables live in `server/.env`.
 
-## Learn More
+Example files are included in both workspaces as `.env.example`.
 
-To learn more about Next.js, take a look at the following resources:
+Admin authentication uses `JWT_SECRET`, and the default admin seed uses `DEFAULT_ADMIN_EMAIL` and `DEFAULT_ADMIN_PASSWORD`.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Car image uploads use Cloudinary via `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, and `CLOUDINARY_API_SECRET`.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+The contact form API is available at `POST /api/v1/contact` and stores submissions in the `customers` table. A placeholder notification service is included for future Nodemailer integration.
 
-## Deploy on Vercel
+## Backend Architecture
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+The backend uses a clean, layered structure:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```text
+server/src/
+|- config/
+|- infrastructure/
+|  |- database/
+|     |- migrations/
+|     |- models/
+|- modules/
+|  |- attributes/
+|  |- car-models/
+|  |- cars/
+|  |- customers/
+|  |- health/
+|  |- pictures/
+|  |- users/
+|     |- controllers/
+|     |- models/
+|     |- routes/
+|     |- services/
+|- shared/
+```
+
+The Sequelize setup includes model definitions, associations, timestamped tables, password hashing for users, and an initial PostgreSQL migration. Business endpoints beyond the health check are still intentionally absent.
