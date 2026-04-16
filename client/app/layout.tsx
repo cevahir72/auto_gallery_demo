@@ -16,8 +16,8 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Elite Motors | Architectural Showroom Excellence",
-  description: "Elite Motors premium showroom experience.",
+  title: "Elite Motors | Prestijli Otomobil Galerisi",
+  description: "Elite Motors premium showroom deneyimi.",
 };
 
 export default function RootLayout({
@@ -26,7 +26,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="tr">
       <body className={`${manrope.variable} ${inter.variable}`}>{children}</body>
     </html>
   );

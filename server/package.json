@@ -10,6 +10,7 @@
     "lint": "tsc --noEmit -p tsconfig.json",
     "migrate": "tsx src/infrastructure/database/migrate.ts up",
     "migrate:down": "tsx src/infrastructure/database/migrate.ts down",
+    "seed": "tsx src/scripts/seed.ts",
     "seed:admin": "tsx src/scripts/seed-admin.ts"
   },
   "dependencies": {

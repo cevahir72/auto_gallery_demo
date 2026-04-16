@@ -2,6 +2,7 @@ import type { FindOptions, Transaction } from "sequelize";
 
 import { CarAttribute } from "../../attributes/models/attribute.model.js";
 import { CarModel } from "../../car-models/models/car-model.model.js";
+import type { CarDetailResponse } from "../models/car-detail.model.js";
 import { cloudinary } from "../../../infrastructure/cloudinary/cloudinary.js";
 import { sequelize } from "../../../infrastructure/database/sequelize.js";
 import { Picture } from "../../pictures/models/picture.model.js";
@@ -89,6 +90,9 @@ const FEATURED_CAR_INCLUDE: NonNullable<FindOptions["include"]> = [
     order: [["createdAt", "ASC"]],
   },
 ];
+
+const DEFAULT_LOCATION_MAP_IMAGE =
+  "https://lh3.googleusercontent.com/aida-public/AB6AXuCwRvzU1aFrGIlKXO1OeNw_CDdmOfQbPxfku7mgWeOyK_bXjxbAPABupiY7wDH9tvaCnESr64NGCYSOuEqKOB0fGIcTFSMi577x7_c23eSDIJoLsdbnrHI1ypUl1RLbfYXL_9vAH254Su-NEZw3bXaja0C4pJLdPON4SA7NPfaLG7Sj2qdnPk0XSHSxxtfOn_5hVEFae72goktlP8P6MgGqsnRAc5JQk8-EIxk4US_00UDbsinb9T30U-Lg31AywDA_Wx006STTc7TX";
 
 const ATTRIBUTE_FIELD_NAMES = [
   "name",
@@ -311,6 +315,86 @@ export class CarService {
 
   async getCarById(id: number) {
     return this.getCarOrThrow(id);
+  }
+
+  async getCarDetailById(id: number): Promise<CarDetailResponse> {
+    const car = await this.getCarOrThrow(id);
+    const primaryAttribute = car.attributes?.[0];
+    const pictures = car.pictures ?? [];
+    const mainImageUrl = pictures[0]?.url ?? DEFAULT_LOCATION_MAP_IMAGE;
+    const galleryImages = (pictures.length > 1 ? pictures.slice(1) : pictures)
+      .map((picture) => picture.url)
+      .slice(0, 4);
+    const edition = primaryAttribute?.modelYear
+      ? `${primaryAttribute.modelYear} Prestige Edition`
+      : "Prestige Edition";
+    const whatsappMessage = encodeURIComponent(`I'm interested in the ${car.title}`);
+
+    return {
+      id: car.id,
+      title: car.title,
+      edition,
+      price: `$${Number(car.price).toLocaleString("en-US")}`,
+      mainImageUrl,
+      galleryImages: galleryImages.length > 0 ? galleryImages : [mainImageUrl],
+      remainingPhotoCount: Math.max(pictures.length - 4, 0),
+      technicalSpecifications: [
+        {
+          label: "Engine",
+          value: primaryAttribute?.name ?? "Available on request",
+          striped: true,
+        },
+        {
+          label: "Horsepower",
+          value:
+            primaryAttribute?.horsepower !== null && primaryAttribute?.horsepower !== undefined
+              ? `${primaryAttribute.horsepower} HP`
+              : "Available on request",
+        },
+        {
+          label: "Fuel Type",
+          value: primaryAttribute?.fuelType ?? "Available on request",
+          striped: true,
+        },
+        {
+          label: "Transmission",
+          value:
+            primaryAttribute === undefined
+              ? "Available on request"
+              : primaryAttribute.isAutomatic
+                ? "8-Speed Automatic"
+                : "Manual",
+        },
+        {
+          label: "Mileage",
+          value: "Available on request",
+          striped: true,
+        },
+      ],
+      expertise: {
+        label: "Expertise",
+        title: "Pristine Condition",
+        description:
+          primaryAttribute?.description ??
+          "Full check completed by certified masters. No defects found.",
+      },
+      tramer: {
+        label: "Tramer",
+        title: primaryAttribute?.tramerLink ? "Record Available" : "Record: $0.00",
+        description: primaryAttribute?.tramerLink
+          ? "Insurance and damage history is available via the verified record link."
+          : "Clean title. No insurance claims or previous accidents recorded.",
+      },
+      location: {
+        label: "Location",
+        showroom: "Istanbul Showroom - Zincirlikuyu",
+        mapImageUrl: DEFAULT_LOCATION_MAP_IMAGE,
+      },
+      actions: {
+        schedulePath: "/contact",
+        whatsappUrl: `https://wa.me/?text=${whatsappMessage}`,
+      },
+    };
   }
 
   async updateCar(id: number, body: Record<string, unknown>, files: Express.Multer.File[]) {

@@ -9,12 +9,20 @@ interface SiteShellProps {
   contentClassName?: string;
   footerProps?: SiteFooterProps;
   navbarProps?: {
+    activeLinkClassName?: string;
     brandClassName?: string;
     buttonClassName?: string;
+    buttonLabel?: string;
     containerClassName?: string;
+    inactiveLinkClassName?: string;
     items?: SiteNavbarItem[];
     navClassName?: string;
     navItemsClassName?: string;
+    searchContainerClassName?: string;
+    searchIconClassName?: string;
+    searchInputClassName?: string;
+    searchPlaceholder?: string;
+    searchWrapperClassName?: string;
     showSearch?: boolean;
   };
 }

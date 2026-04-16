@@ -1,8 +1,8 @@
 const stats = [
-  { value: "15+", label: "Years Excellence" },
-  { value: "500+", label: "Deliveries" },
-  { value: "100%", label: "Transparency" },
-  { value: "24/7", label: "White-Glove Support" },
+  { value: "15+", label: "Yillik Deneyim" },
+  { value: "500+", label: "Teslimat" },
+  { value: "100%", label: "Seffaflik" },
+  { value: "7/24", label: "Ozel Destek" },
 ];
 
 export function StatsSection() {

@@ -9,18 +9,18 @@ export function PartnerSection() {
         <div className="flex flex-col items-center gap-12 rounded-3xl border border-outline-variant/10 bg-surface-container-lowest p-12 md:flex-row">
           <div className="flex-1 text-center md:text-left">
             <h2 className="mb-4 font-headline text-3xl font-extrabold tracking-tighter text-on-surface">
-              Exclusive Partner Presence
+              Ozel Is Ortagi Varligi
             </h2>
             <p className="mb-8 text-lg text-on-surface-variant">
-              Browse our full verified catalog and store history on Turkey&apos;s largest
-              premium marketplace.
+              Dogrulanmis tum katalogumuzu ve magaza gecmisimizi Turkiye&apos;nin en buyuk
+              premium pazar yerinde inceleyin.
             </p>
             <div className="flex flex-wrap justify-center gap-4 md:justify-start">
               <Link
-                className="flex items-center gap-3 rounded-[0.5rem] bg-secondary px-8 py-4 text-sm font-bold text-on-secondary transition-all hover:opacity-90"
+                className="flex items-center gap-3 rounded-lg bg-secondary px-8 py-4 text-sm font-bold text-on-secondary transition-all hover:opacity-90"
                 href="#"
               >
-                Visit Sahibinden Store
+                Sahibinden Magazasini Ziyaret Et
                 <SymbolIcon name="open_in_new" />
               </Link>
             </div>
@@ -30,7 +30,7 @@ export function PartnerSection() {
               sahibinden.com
             </div>
             <p className="mt-2 text-center font-label text-[10px] font-bold uppercase tracking-[0.2em] text-outline">
-              Verified Corporate Seller
+              Dogrulanmis Kurumsal Satici
             </p>
           </div>
         </div>

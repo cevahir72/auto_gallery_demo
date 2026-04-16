@@ -11,6 +11,7 @@ const carController = new CarController(carService);
 
 carsRouter.get("/cars/featured", carController.listFeatured.bind(carController));
 carsRouter.get("/cars", carController.list.bind(carController));
+carsRouter.get("/cars/:id/detail", carController.getDetailById.bind(carController));
 carsRouter.get("/cars/:id", carController.getById.bind(carController));
 carsRouter.post(
   "/cars",

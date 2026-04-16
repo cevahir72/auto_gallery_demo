@@ -20,6 +20,7 @@ npm run build
 npm run lint
 npm run migrate --workspace server
 npm run migrate:down --workspace server
+npm run seed --workspace server
 npm run seed:admin --workspace server
 ```
 
@@ -32,6 +33,8 @@ Server environment variables live in `server/.env`.
 Example files are included in both workspaces as `.env.example`.
 
 Admin authentication uses `JWT_SECRET`, and the default admin seed uses `DEFAULT_ADMIN_EMAIL` and `DEFAULT_ADMIN_PASSWORD`.
+
+The full inventory seed is available through `npm run seed --workspace server` and creates the default admin plus initial car models, cars, attributes, and pictures.
 
 Car image uploads use Cloudinary via `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, and `CLOUDINARY_API_SECRET`.
 

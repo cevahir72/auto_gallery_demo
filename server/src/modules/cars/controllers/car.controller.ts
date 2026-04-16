@@ -41,6 +41,13 @@ export class CarController {
     response.status(200).json(car);
   }
 
+  async getDetailById(request: Request, response: Response) {
+    const carId = parseInteger(request.params.id, "id");
+    const car = await this.carService.getCarDetailById(carId);
+
+    response.status(200).json(car);
+  }
+
   async update(request: Request, response: Response) {
     const carId = parseInteger(request.params.id, "id");
     const files = Array.isArray(request.files) ? request.files : [];
