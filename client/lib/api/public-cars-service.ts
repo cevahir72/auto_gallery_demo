@@ -32,9 +32,11 @@ interface RawCar {
 
 export interface PublicInventoryCar {
   alt: string;
+  brand: string;
   condition?: string;
   id: number;
   image: string;
+  model: string;
   price: string;
   sahibindenLink?: string;
   specs: Array<{
@@ -43,6 +45,7 @@ export interface PublicInventoryCar {
   }>;
   title: string;
   year: string;
+  yearValue: number | null;
 }
 
 export interface PublicFeaturedCar {
@@ -99,20 +102,44 @@ const mapSpecs = (attribute?: RawCarAttribute) => {
   return specs;
 };
 
-const mapInventoryCar = (car: RawCar): PublicInventoryCar => {
-  const primaryAttribute = car.attributes?.[0];
-  const modelName = car.carModel?.name ? ` ${car.carModel.name}` : "";
+const knownMultiWordBrands = ["Range Rover", "Land Rover", "Aston Martin", "Alfa Romeo"];
+
+const extractBrandAndModel = (modelName: string, title: string) => {
+  const normalizedModelName = modelName.trim();
+  const matchedBrand = knownMultiWordBrands.find((brandName) =>
+    normalizedModelName.toLowerCase().startsWith(brandName.toLowerCase()),
+  );
+
+  const brand = matchedBrand ?? normalizedModelName.split(" ")[0] ?? normalizedModelName;
+  const derivedModel = normalizedModelName.slice(brand.length).trim();
+  const titleWithoutYear = title.replace(/^\d{4}\s+/, "").trim();
+  const fallbackModel = titleWithoutYear.replace(new RegExp(`^${brand}\s*`, "i"), "").trim();
 
   return {
-    alt: `${car.title}${modelName} premium arac ilani`,
+    brand,
+    model: derivedModel || fallbackModel || normalizedModelName,
+  };
+};
+
+const mapInventoryCar = (car: RawCar): PublicInventoryCar => {
+  const primaryAttribute = car.attributes?.[0];
+  const modelName = car.carModel?.name ?? car.title;
+  const { brand, model } = extractBrandAndModel(modelName, car.title);
+  const yearValue = primaryAttribute?.modelYear ?? null;
+
+  return {
+    alt: `${car.title} premium arac ilani`,
+    brand,
     condition: car.isFeatured ? "Vitrin" : undefined,
     id: car.id,
     image: car.pictures?.[0]?.url ?? DEFAULT_CAR_IMAGE,
+    model,
     price: formatPrice(car.price),
     sahibindenLink: primaryAttribute?.sahibindenLink ?? undefined,
     specs: mapSpecs(primaryAttribute),
     title: car.title,
-    year: String(primaryAttribute?.modelYear ?? "Guncel"),
+    year: String(yearValue ?? "Guncel"),
+    yearValue,
   };
 };
 

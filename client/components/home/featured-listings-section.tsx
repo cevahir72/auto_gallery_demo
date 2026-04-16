@@ -126,7 +126,7 @@ function FeaturedCarCard({ title, price, image, alt, href, variant, yearLabel }:
                 {yearLabel}
               </span>
             </div>
-            <Link className="mt-4 inline-flex rounded-lg bg-primary px-6 py-2.5 text-sm font-bold text-on-primary" href={href}>
+            <Link className="mt-4 inline-flex rounded-lg bg-primary px-6 py-2.5 text-sm font-bold text-white" href={href}>
               Detaylari Incele
             </Link>
           </div>
@@ -186,7 +186,7 @@ function InteriorExperienceCard() {
           teknolojilerle donatilmis araclara yer veriyoruz.
         </p>
         <div className="mt-auto">
-          <button className="rounded-lg bg-primary px-6 py-2.5 text-sm font-bold text-on-primary" type="button">
+          <button className="rounded-lg bg-primary px-6 py-2.5 text-sm font-bold text-white" type="button">
             Icerigi Kesfet
           </button>
         </div>
